@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
-  <title>PTK 1.29.0 · Python to Kubernetes</title>
+  <title>PTK 1.29.1 · Python to Kubernetes</title>
   <link rel="stylesheet" href="reader.css">
   <script defer src="reader.js"></script>
 </head>
 <body>
 <header><div class="bar">
   <a class="brand" href="#top"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path stroke="#64e3c3" stroke-width="2.5" d="M7 16L16 6H26M7 16L16 26H26"/><g fill="#64e3c3"><rect x="1" y="11" width="10" height="10" rx="3"/><rect x="21" y="1" width="10" height="10" rx="3"/><rect x="21" y="21" width="10" height="10" rx="3"/></g></svg>PTK <span>Documentation</span></a>
-  <select id="versions" aria-label="Manual version"><option selected>1.29.0</option></select>
-  <a class="pypi" href="https://pypi.org/project/python-to-kubernetes-framework/1.29.0/">PyPI</a>
+  <select id="versions" aria-label="Manual version"><option selected>1.29.1</option><option>1.29.0</option></select>
+  <a class="pypi" href="https://pypi.org/project/python-to-kubernetes-framework/1.29.1/">PyPI</a>
 </div></header>
 <div class="layout" id="top">
 <aside>
@@ -26,7 +26,9 @@
 <a href="#troubleshooting">Troubleshooting and support</a>
 <h2>Maintenance</h2>
 <a href="#refactoring-history">Refactoring history</a>
+<a href="#infrastructure-history">Infrastructure history</a>
 <h2>Release notes</h2>
+<a href="#what-changed-in-1291">1.29.1</a>
 <a href="#what-changed-in-1290">1.29.0</a>
 <a href="#what-changed-in-1281">1.28.1</a>
 <a href="#what-changed-in-1280">1.28.0</a>
@@ -76,7 +78,7 @@
 <a href="#what-changed-in-100">1.0.0</a></nav></details>
 </aside>
 <main>
-  <div class="intro"><small>User manual &nbsp; / &nbsp; 1.29.0</small><h1>Python to Kubernetes</h1></div>
+  <div class="intro"><small>User manual &nbsp; / &nbsp; 1.29.1</small><h1>Python to Kubernetes</h1></div>
   <section id="first-steps"><h2>First steps with PTK</h2><p>Start with a trusted Python file on your own computer. You can inspect how
 tasks connect, run them and compare placements without a Docker daemon,
 cluster, registry or cloud account. PTK imports the workflow during checks
@@ -95,14 +97,14 @@ source .venv/bin/activate
 <p>Then use the active environment on either system. The installation needs
 access to the distribution and its dependencies. The commands after it
 work offline.</p>
-<pre><code class="language-text">python -m pip install python-to-kubernetes-framework==1.29.0
+<pre><code class="language-text">python -m pip install python-to-kubernetes-framework==1.29.1
 python -m pip check
 ptk --version
 ptk manual
 ptk manual --search &quot;hourly cost&quot;
 </code></pre>
-<p>Expect <code>1.29.0</code>. Use <code>ptk manual first-steps</code> to reopen this chapter.
-The manual ships with each 1.29.0 installation and requires no account.
+<p>Expect <code>1.29.1</code>. Use <code>ptk manual first-steps</code> to reopen this chapter.
+The manual ships with each 1.29.1 installation and requires no account.
 For the full set of options, use <code>ptk --help</code> or <code>ptk run --help</code>.</p>
 <h4>Run two tasks</h4>
 <pre><code class="language-text">ptk init hello
@@ -161,8 +163,8 @@ the diagrams and <code>budget.txt</code>. The script verifies the expected refus
 <p>Use CPython 3.12. Download the matching wheel from PyPI before going
 offline, or use the same trusted wheel you installed. The second command
 runs the complete rehearsal in a new session with that local wheel.</p>
-<pre><code class="language-bash">python -m pip download --only-binary=:all: --no-deps python-to-kubernetes-framework==1.29.0
-python rehearse.py --framework-wheel python_to_kubernetes_framework-1.29.0-py3-none-any.whl
+<pre><code class="language-bash">python -m pip download --only-binary=:all: --no-deps python-to-kubernetes-framework==1.29.1
+python rehearse.py --framework-wheel python_to_kubernetes_framework-1.29.1-py3-none-any.whl
 </code></pre>
 <p>The script runs <code>ptk package</code> with <code>--verify-local</code> against the saved
 plan. Compare <code>local_verification.return_value</code> in <code>replay.json</code> with
@@ -176,7 +178,7 @@ unneeded local wheel. Remove the demo directory only after saving your
 edits. There is no cluster to tear down.</p>
 </section>
 <section id="platforms"><h2>Platforms and limits</h2><p>Use <code>ptk --version</code> and <code>python --version</code> to identify your environment.
-PTK 1.29.0 requires Python 3.12 or newer. The Linux core compatibility
+PTK 1.29.1 requires Python 3.12 or newer. The Linux core compatibility
 matrix covers CPython 3.12 through 3.15. Use 3.12 for the demo worker
 rehearsal and default worker images. Optional model and array packages
 have their own Python and platform requirements.</p>
@@ -369,8 +371,103 @@ verified private channel.</p>
 </tbody>
 </table>
 </section>
+<section id="infrastructure-history"><h2>Infrastructure history</h2><p><a href="#what-changed-in-1291">PTK 1.29.1</a> introduces the following operator tools and release checks. The research team maintains these tools separately from the installed Python commands. Find standalone copies of the <a href="https://github.com/AndrewAlscher/ptk_docs">versioned public guides</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Improvement</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I_1</td>
+<td>Separate billing alerts for Articles 2 and 3</td>
+<td>Configure separate budget notifications for the two studies. Alerts do not cap spending.</td>
+</tr>
+<tr>
+<td>I_2</td>
+<td>Monitor abandoned clusters, GPUs and storage</td>
+<td>Flag possible abandoned resources and incomplete inventory without automatically deleting anything.</td>
+</tr>
+<tr>
+<td>I_3</td>
+<td>Back up, verify and restore experiment evidence</td>
+<td>Verify an experiment backup and restore its files separately from the originals.</td>
+</tr>
+<tr>
+<td>I_4</td>
+<td>Monitor both studies in Cloud Monitoring</td>
+<td>Set up Cloud Monitoring for the two studies and check how alerts reach operators.</td>
+</tr>
+<tr>
+<td>I_5</td>
+<td>Prepare shared infrastructure with Terraform</td>
+<td>Review shared cloud resources and permissions in Terraform before applying changes.</td>
+</tr>
+<tr>
+<td>I_6</td>
+<td>Scan release dependencies and images</td>
+<td>Review vulnerability reports for package dependencies and container images.</td>
+</tr>
+<tr>
+<td>I_7</td>
+<td>Sign distribution and inventory provenance</td>
+<td>Verify signatures and artifact identities for distribution and inventory provenance.</td>
+</tr>
+<tr>
+<td>I_8</td>
+<td>Gate publication on the tested wheel</td>
+<td>Stop publication when the selected wheel differs from the tested artifact.</td>
+</tr>
+<tr>
+<td>I_9</td>
+<td>Measure and reduce Actions usage</td>
+<td>Measure GitHub Actions usage and avoid unnecessary work on unrelated changes.</td>
+</tr>
+<tr>
+<td>I_10</td>
+<td>Test dependency updates</td>
+<td>Check proposed dependency updates against the supported build and test environments.</td>
+</tr>
+<tr>
+<td>I_11</td>
+<td>Publish searchable, versioned user guides</td>
+<td>Build versioned user documentation from public release files without exposing the research checkout.</td>
+</tr>
+<tr>
+<td>I_12</td>
+<td>Rehearse release recovery</td>
+<td>Rehearse recovery from a publication problem using preserved release evidence.</td>
+</tr>
+<tr>
+<td>I_13</td>
+<td>Qualify existing EKS and AKS clusters</td>
+<td>Check cluster identity and TLS settings before approving CPU jobs and verifying cleanup on EKS or AKS.</td>
+</tr>
+<tr>
+<td>I_14</td>
+<td>Preserve experiment records for long-term review</td>
+<td>Audit the retained evidence needed to revisit an experiment later.</td>
+</tr>
+<tr>
+<td>I_15</td>
+<td>Automate infrastructure health reports</td>
+<td>Schedule infrastructure summaries that identify monitoring gaps and flag stale results.</td>
+</tr>
+</tbody>
+</table>
+</section>
   <div class="intro"><small>Newest first</small><h2>Release notes</h2></div>
-  <section id="what-changed-in-1290"><h2>1.29.0</h2><ul>
+  <section id="what-changed-in-1291"><h2>1.29.1</h2><ul>
+<li>Check the <a href="#infrastructure-history">infrastructure history</a> for billing alerts, resource monitoring and verified backups. Installing the package does not activate cloud services.</li>
+<li>Review signed release evidence and the checks that tie publication to the wheel tested on Linux, macOS and Windows.</li>
+<li>Search the installed manual with <code>ptk manual</code>. Versioned public guides use the same chapters as the released wheel.</li>
+<li>Verify authenticated scientific archives from PTK 1.28.1 and 1.29.0 offline. Keep the original software environment for resuming a study.</li>
+</ul>
+</section>
+<section id="what-changed-in-1290"><h2>1.29.0</h2><ul>
 <li>Follow <a href="#refactoring-history">R_16 through R_19</a> for compatibility, portability and release verification.</li>
 <li>Read the searchable user manual with <code>ptk manual</code>. Run a three-task latency example, inspect alternative placements and see why a low budget can exclude every choice.</li>
 <li>Review the <a href="#refactoring-history">supported interfaces and upgrade checks</a>, verify earlier records and check the release dependency inventory.</li>
@@ -659,7 +756,7 @@ verified private channel.</p>
 <li>Streaming workflows supported durable message receipts, queue monitoring and replay of horizontal and vertical scaling decisions.</li>
 </ul>
 </section>
-  <footer>PTK 1.29.0 · Published wheel SHA-256 <code>2eb9d5b880cb10415c35ecf732fb661f06b0e50881a52f312d64249b5e0d35e3</code></footer>
+  <footer>PTK 1.29.1 · Published wheel SHA-256 <code>23d330c2ac6c3cf337f4a9fd1129b84c03595dc05fb2ab9b9309fa0d1833e24f</code></footer>
 </main>
 </div>
 </body></html>
