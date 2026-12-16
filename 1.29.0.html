@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>PTK 1.29.0 · Python to Kubernetes</title>
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="reader.js"></script>
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" href="#top"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path stroke="#64e3c3" stroke-width="2.5" d="M7 16L16 6H26M7 16L16 26H26"/><g fill="#64e3c3"><rect x="1" y="11" width="10" height="10" rx="3"/><rect x="21" y="1" width="10" height="10" rx="3"/><rect x="21" y="21" width="10" height="10" rx="3"/></g></svg>PTK <span>Documentation</span></a>
+  <select id="versions" aria-label="Manual version"><option selected>1.29.0</option></select>
+  <a class="pypi" href="https://pypi.org/project/python-to-kubernetes-framework/1.29.0/">PyPI</a>
+</div></header>
+<div class="layout" id="top">
+<aside>
+  <label for="search">Search this version</label>
+  <input id="search" type="search" placeholder="Search guides and versions" autocomplete="off">
+  <div id="count" role="status"></div>
+  <details open><summary>Contents</summary><nav aria-label="Contents"><h2>Manual</h2>
+<a href="#first-steps">First steps with PTK</a>
+<a href="#latency">Should this service be reviewed?</a>
+<a href="#platforms">Platforms and limits</a>
+<a href="#troubleshooting">Troubleshooting and support</a>
+<h2>Maintenance</h2>
+<a href="#refactoring-history">Refactoring history</a>
+<h2>Release notes</h2>
+<a href="#what-changed-in-1290">1.29.0</a>
+<a href="#what-changed-in-1281">1.28.1</a>
+<a href="#what-changed-in-1280">1.28.0</a>
+<a href="#what-changed-in-1277">1.27.7</a>
+<a href="#what-changed-in-1276">1.27.6</a>
+<a href="#what-changed-in-1275">1.27.5</a>
+<a href="#what-changed-in-1274">1.27.4</a>
+<a href="#what-changed-in-1273">1.27.3</a>
+<a href="#what-changed-in-1272">1.27.2</a>
+<a href="#what-changed-in-1271">1.27.1</a>
+<a href="#what-changed-in-1270">1.27.0</a>
+<a href="#what-changed-in-1260">1.26.0</a>
+<a href="#what-changed-in-1250">1.25.0</a>
+<a href="#what-changed-in-1241">1.24.1</a>
+<a href="#what-changed-in-1240">1.24.0</a>
+<a href="#what-changed-in-1231">1.23.1</a>
+<a href="#what-changed-in-1230">1.23.0</a>
+<a href="#what-changed-in-1221">1.22.1</a>
+<a href="#what-changed-in-1220">1.22.0</a>
+<a href="#what-changed-in-1211">1.21.1</a>
+<a href="#what-changed-in-1210">1.21.0</a>
+<a href="#what-changed-in-1200">1.20.0</a>
+<a href="#what-changed-in-1191">1.19.1</a>
+<a href="#what-changed-in-1190">1.19.0</a>
+<a href="#what-changed-in-1180">1.18.0</a>
+<a href="#what-changed-in-1171">1.17.1</a>
+<a href="#what-changed-in-1170">1.17.0</a>
+<a href="#what-changed-in-1160">1.16.0</a>
+<a href="#what-changed-in-1151">1.15.1</a>
+<a href="#what-changed-in-1150">1.15.0</a>
+<a href="#what-changed-in-1141">1.14.1</a>
+<a href="#what-changed-in-1140">1.14.0</a>
+<a href="#what-changed-in-1130">1.13.0</a>
+<a href="#what-changed-in-1121">1.12.1</a>
+<a href="#what-changed-in-1120">1.12.0</a>
+<a href="#what-changed-in-1110">1.11.0</a>
+<a href="#what-changed-in-1100">1.10.0</a>
+<a href="#what-changed-in-190">1.9.0</a>
+<a href="#what-changed-in-180">1.8.0</a>
+<a href="#what-changed-in-170">1.7.0</a>
+<a href="#what-changed-in-160">1.6.0</a>
+<a href="#what-changed-in-150">1.5.0</a>
+<a href="#what-changed-in-140">1.4.0</a>
+<a href="#what-changed-in-130">1.3.0</a>
+<a href="#what-changed-in-120">1.2.0</a>
+<a href="#what-changed-in-110">1.1.0</a>
+<a href="#what-changed-in-100">1.0.0</a></nav></details>
+</aside>
+<main>
+  <div class="intro"><small>User manual &nbsp; / &nbsp; 1.29.0</small><h1>Python to Kubernetes</h1></div>
+  <section id="first-steps"><h2>First steps with PTK</h2><p>Start with a trusted Python file on your own computer. You can inspect how
+tasks connect, run them and compare placements without a Docker daemon,
+cluster, registry or cloud account. PTK imports the workflow during checks
+and planning, so review its top-level code and imports before using it.</p>
+<h4>Install in a fresh environment</h4>
+<p>Use CPython 3.12 for the whole tutorial. In an empty working directory,
+create and activate one virtual environment. On Linux or macOS with Bash
+or Zsh, run these commands.</p>
+<pre><code class="language-bash">python3.12 -m venv .venv
+source .venv/bin/activate
+</code></pre>
+<p>On native Windows in PowerShell, use the Python launcher.</p>
+<pre><code class="language-powershell">py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+</code></pre>
+<p>Then use the active environment on either system. The installation needs
+access to the distribution and its dependencies. The commands after it
+work offline.</p>
+<pre><code class="language-text">python -m pip install python-to-kubernetes-framework==1.29.0
+python -m pip check
+ptk --version
+ptk manual
+ptk manual --search &quot;hourly cost&quot;
+</code></pre>
+<p>Expect <code>1.29.0</code>. Use <code>ptk manual first-steps</code> to reopen this chapter.
+The manual ships with each 1.29.0 installation and requires no account.
+For the full set of options, use <code>ptk --help</code> or <code>ptk run --help</code>.</p>
+<h4>Run two tasks</h4>
+<pre><code class="language-text">ptk init hello
+ptk check hello/tasks.py
+ptk run hello/tasks.py
+ptk plan hello/tasks.py --fixture
+</code></pre>
+<p>Open <code>hello/tasks.py</code>. The <code>@task</code> decorator declares each step and its
+resource requests. The top-level <code>main()</code> connects them through
+<code>double(read())</code>. Check shows <code>read.result -&gt; double.value</code>. Run calls the
+functions locally and prints <code>8</code>. Change <code>return 4</code> to <code>return 5</code>, save
+and run again to get <code>10</code>. Keep ordinary Python calculations in tasks
+and use direct task calls in <code>main()</code> so PTK can inspect the connections.</p>
+<p>The fixture uses invented machines and prices. Look for
+<code>Infrastructure created: false</code>. A plan estimates placement from the
+declared resources. Local execution does not enforce those CPU and memory
+requests. Continue with <code>ptk manual latency</code> for a tested project, diagrams
+and an optional worker rehearsal.</p>
+</section>
+<section id="latency"><h2>Should this service be reviewed?</h2><p>The sample represents eight fictional requests. A request is slow when it
+takes <strong>more than 250 milliseconds</strong>. The service allows at most 10% slow
+requests. Create a fresh project and stay in its directory for this chapter.</p>
+<pre><code class="language-text">ptk init --template latency demo
+cd demo
+ptk check tasks.py
+ptk run tasks.py
+python -m unittest discover -s tests
+</code></pre>
+<p>In <code>tasks.py</code>, <code>samples</code> supplies eight numbers, <code>summarize</code> counts
+the slow requests and <code>decision</code> calculates the percentage. All three
+tasks succeed. The two outliers, 310 and 282, produce the business
+decision <code>REVIEW | 2 of 8 slow | 25%</code>. The test checks the original data.
+In a separate copy, change both outliers to 200 and run again to see
+<code>PASS | 0 of 8 slow | 0%</code>. These times describe the imaginary service,
+so they tell us nothing about PTK's speed.</p>
+<h4>Compare placements and reject a budget</h4>
+<pre><code class="language-text">ptk plan tasks.py --fixture --output plan.json --explain --generate-image diagram --compare-image charts
+</code></pre>
+<p>Open <code>diagram/cluster.svg</code> in a browser to see the three tasks on one
+node. Open <code>charts/alternatives.svg</code> to compare the fixture's total
+hourly cost for one, two and three nodes. The estimates are USD 0.50,
+1.00 and 1.50 per hour. Keeping the tasks together gives the lowest
+score here and avoids the estimated 128 or 256 bytes of cross-node
+transfer in the other placements. The chart compares synthetic options.</p>
+<p>Run this command separately. <strong>Exit code 2 is expected.</strong></p>
+<pre><code class="language-text">ptk plan tasks.py --fixture --max-hourly-cost 0.25
+</code></pre>
+<p>Look for <code>no feasible configuration within --max-hourly-cost</code>. All three
+options exceed USD 0.25 per hour. A planning limit cannot cap a provider
+bill. No resources were created and no savings were measured.</p>
+<p>Run <code>python rehearse.py</code> to repeat these checks automatically on a copy
+of the original workflow. Each run prints a new <code>session-</code> directory.
+Review <code>connections.txt</code>, <code>result.txt</code>, <code>plan.json</code>, <code>placement.json</code>,
+the diagrams and <code>budget.txt</code>. The script verifies the expected refusal.</p>
+<h4>Rehearse packaged workers on Linux</h4>
+<p>Use CPython 3.12. Download the matching wheel from PyPI before going
+offline, or use the same trusted wheel you installed. The second command
+runs the complete rehearsal in a new session with that local wheel.</p>
+<pre><code class="language-bash">python -m pip download --only-binary=:all: --no-deps python-to-kubernetes-framework==1.29.0
+python rehearse.py --framework-wheel python_to_kubernetes_framework-1.29.0-py3-none-any.whl
+</code></pre>
+<p>The script runs <code>ptk package</code> with <code>--verify-local</code> against the saved
+plan. Compare <code>local_verification.return_value</code> in <code>replay.json</code> with
+<code>result.txt</code>. Three packaged worker processes should agree with the
+local run. They simulate the work scheduled on one node. Inspect
+<code>preview/20-workers.yaml</code> for the Job definition. <strong>Never apply these
+manifests.</strong> Images, hostnames and storage claims are simulated.</p>
+<p>Keep sessions private because worker contexts include source code.
+Once you finish, discard only the session folders you created and any
+unneeded local wheel. Remove the demo directory only after saving your
+edits. There is no cluster to tear down.</p>
+</section>
+<section id="platforms"><h2>Platforms and limits</h2><p>Use <code>ptk --version</code> and <code>python --version</code> to identify your environment.
+PTK 1.29.0 requires Python 3.12 or newer. The Linux core compatibility
+matrix covers CPython 3.12 through 3.15. Use 3.12 for the demo worker
+rehearsal and default worker images. Optional model and array packages
+have their own Python and platform requirements.</p>
+<table>
+<thead>
+<tr>
+<th>Environment</th>
+<th>Scope for this tutorial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linux</td>
+<td>Local authoring, fixture plans and packaged CPU worker verification.</td>
+</tr>
+<tr>
+<td>macOS</td>
+<td>Local authoring and offline placement previews. Use Linux for the worker rehearsal.</td>
+</tr>
+<tr>
+<td>Native Windows</td>
+<td>Preview of <code>manual</code>, <code>init</code>, <code>check</code>, plain local <code>run</code> and explicit <code>plan --fixture</code>.</td>
+</tr>
+<tr>
+<td>Kubernetes</td>
+<td>A separate operational environment. Local results give no evidence of cluster readiness.</td>
+</tr>
+</tbody>
+</table>
+<p>On Windows, <code>--input</code> works with check and run. For fixture plans, use
+<code>--explain</code>, <code>--json</code>, <code>--output</code>, <code>--compare-image</code>, <code>--generate-image</code>
+and the hourly cost options. Help lists the full CLI. Commands outside
+the native subset, including recording, recovery, packaging, stream
+execution and cloud access, are refused before dispatch. Use
+<code>ptk --no-project run tasks.py</code> for an ordinary run if a trusted
+<code>ptk.toml</code> automatically requests recording.</p>
+<p>A recovery store requires private directories, POSIX file locking and
+a filesystem that supports the required operations. Keep the original
+evidence unchanged if those checks fail. For Linux operations, review
+<code>ptk doctor</code> and each command's help separately. A real deployment needs
+an approved target, access permissions, reachable images, matching CPU
+architecture, usable storage and a cleanup plan. Provisioning or publishing
+can incur charges for compute, storage, network transfers and images.</p>
+<p>For repeatable comparisons, keep the interpreter, PTK version, task
+sources, dependencies and inputs together. Keep older study environments
+pinned to their original versions. Test an upgrade in a separate virtual
+environment and keep new outputs separate from earlier records.</p>
+</section>
+<section id="troubleshooting"><h2>Troubleshooting and support</h2><ul>
+<li><strong>The shell cannot find ptk.</strong> Try <code>python -m ptk --version</code> and
+<code>python -m pip show python-to-kubernetes-framework</code> in the same shell.
+Activate the environment used to install the package. If PowerShell
+prevents activation, invoke <code>.\.venv\Scripts\python.exe</code> directly with
+<code>-m pip</code> or <code>-m ptk</code>. Leave the machine's execution policy unchanged.</li>
+<li><strong>The project or output already exists.</strong> Choose a new directory or
+plan filename. Run <code>python rehearse.py</code> for a fresh session. Keep
+earlier plans and recorded evidence intact.</li>
+<li><strong>Check fails on import or cannot find main.</strong> Use an importable filename
+such as <code>tasks.py</code>, install its dependencies in this environment and
+define <code>main()</code> at module level. Keep file writes and network calls out
+of module initialization. Inspect the filename and line in the error.</li>
+<li><strong>A run needs an input.</strong> For a workflow declaring <code>main(count)</code>, try
+<code>ptk run tasks.py --input count=8</code>. Use each parameter name once.
+Add another <code>--input</code> for another parameter. Text, numbers and structured
+JSON are accepted. Avoid putting secrets on the command line.</li>
+<li><strong>No placement fits.</strong> Read the reason and compare CPU, memory, GPU and
+shared storage requests with the fixture. Review the hourly cost limit
+before changing it. The latency tutorial intentionally rejects USD 0.25.</li>
+<li><strong>The worker wheel differs.</strong> Use the original matching wheel and
+CPython 3.12 on Linux. Recreate the environment from trusted files
+if necessary. Do not edit a wheel or skip the integrity checks.</li>
+</ul>
+<p>For support, check the verified maintainer listing and current project
+links on the <a href="https://pypi.org/project/python-to-kubernetes-framework/">public PTK project page</a>.
+Use a maintainer-published contact channel when available. PyPI identifies
+the maintainer and does not provide private messaging. For an internal
+installation, your package or cluster administrator can also help.
+Include your OS, Python and PTK versions, the smallest synthetic workflow
+that reproduces the problem, the command and expected and observed results.
+Remove credentials, project identifiers, private data, local paths and
+registry details from logs. Share security concerns only through a
+verified private channel.</p>
+</section>
+  <div class="intro"><small>Project history</small><h2>Maintenance</h2></div>
+  <section id="refactoring-history"><h2>Refactoring history</h2><p>The first fifteen steps shipped in <a href="#what-changed-in-1130">1.13.0</a>. <a href="#what-changed-in-1290">1.29.0</a> adds R_16 through R_19. The installed user manual covers current commands.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Improvement</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R_1</td>
+<td>Preserve the public contract</td>
+<td>Compare the original Python signatures and both complete offline plans with PTK 1.12.1.</td>
+</tr>
+<tr>
+<td>R_2</td>
+<td>Share cloud discovery and provisioning validation</td>
+<td>Use the same identity, timeout and disk checks for GCP discovery and GKE provisioning.</td>
+</tr>
+<tr>
+<td>R_3</td>
+<td>Plan annotated tasks through one selection path</td>
+<td>Share worker selection and plan review between the installed CLI and the task file.</td>
+</tr>
+<tr>
+<td>R_4</td>
+<td>Execution planning</td>
+<td>Separate resource calculations and Job construction while preserving the execution plan.</td>
+</tr>
+<tr>
+<td>R_5</td>
+<td>Coordinate hourly budgets and worker quota review</td>
+<td>Filter unaffordable worker counts before reviewing quotas and verify the selected placement on replay.</td>
+</tr>
+<tr>
+<td>R_6</td>
+<td>Separate workflow execution, storage and recovery</td>
+<td>Keep worker attempts, durable records and recovery checks separate so a reader can inspect an interrupted run.</td>
+</tr>
+<tr>
+<td>R_7</td>
+<td>Follow one value across containers and Pods</td>
+<td>Reuse one encoded value across storage routes and verify the received bytes before recording delivery.</td>
+</tr>
+<tr>
+<td>R_8</td>
+<td>Centralize Kubernetes creation and validation</td>
+<td>Check the object identity returned by Kubernetes and retain the UID if admission changes the manifest.</td>
+</tr>
+<tr>
+<td>R_9</td>
+<td>Keep command diagnostics predictable</td>
+<td>Print each expected CLI error once and let internal exceptions and interrupts propagate.</td>
+</tr>
+<tr>
+<td>R_10</td>
+<td>Separate controller replay from measurement collection</td>
+<td>Reconcile replica changes independently of the collection of Prometheus samples.</td>
+</tr>
+<tr>
+<td>R_11</td>
+<td>PTK Monitor browser modules</td>
+<td>Split the monitor into browser modules and verify the distributed and embedded assets.</td>
+</tr>
+<tr>
+<td>R_12</td>
+<td>Shared experiment files and digests</td>
+<td>Share JSON encodings and SHA-256 calculations across the three experiment launchers.</td>
+</tr>
+<tr>
+<td>R_13</td>
+<td>Follow the local workflow by name</td>
+<td>Separate input binding, workflow inspection and result selection in the local CLI.</td>
+</tr>
+<tr>
+<td>R_14</td>
+<td>Preserve unfinished drafts outside the executable package</td>
+<td>Archive three unfinished Python files as text and remove the corresponding source scanner exceptions.</td>
+</tr>
+<tr>
+<td>R_15</td>
+<td>Compare behavior before interpreting timings</td>
+<td>Check every timed iteration against the same baseline before reporting the median.</td>
+</tr>
+<tr>
+<td>R_16</td>
+<td>Define the supported interface</td>
+<td>Identify the supported imports, CLI options and report fields and explain the deprecation policy.</td>
+</tr>
+<tr>
+<td>R_17</td>
+<td>Protect upgrades and rollback</td>
+<td>Check older records and preserve the original evidence during upgrade and rollback.</td>
+</tr>
+<tr>
+<td>R_18</td>
+<td>Separate platform code from core logic</td>
+<td>Plan a CPU Job from existing Kubernetes capacity without GKE discovery, pricing or provisioning.</td>
+</tr>
+<tr>
+<td>R_19</td>
+<td>Make releases auditable</td>
+<td>Verify the release inventory and build evidence for the wheel and source archive.</td>
+</tr>
+</tbody>
+</table>
+</section>
+  <div class="intro"><small>Newest first</small><h2>Release notes</h2></div>
+  <section id="what-changed-in-1290"><h2>1.29.0</h2><ul>
+<li>Follow <a href="#refactoring-history">R_16 through R_19</a> for compatibility, portability and release verification.</li>
+<li>Read the searchable user manual with <code>ptk manual</code>. Run a three-task latency example, inspect alternative placements and see why a low budget can exclude every choice.</li>
+<li>Review the <a href="#refactoring-history">supported interfaces and upgrade checks</a>, verify earlier records and check the release dependency inventory.</li>
+<li>Inspect an existing Kubernetes cluster and review a CPU batch plan with <code>ptk portable</code>. The existing GKE provisioning flow remains available.</li>
+<li>Review retained resources after interruptions, check the requirements for streaming and rehearse recovery locally.</li>
+<li>Use optional PyTorch tensor exchange or OpenTelemetry integration without adding either dependency to the core installation.</li>
+</ul>
+</section>
+<section id="what-changed-in-1281"><h2>1.28.1</h2><ul>
+<li>Check both ImageNet archive profiles with <code>ptk experiment article2 --archive-readiness --output review</code> in the matching research checkout. Supply saved quota reviews to inspect each profile before launch.</li>
+<li>Run a single reviewed archive policy as a pilot. Inspect the result, then resume the remaining policies or clean up resources. Paused infrastructure can still incur charges.</li>
+<li>Check additional Google Cloud sources for the project GPU limit and usage when the primary response omits them. Missing evidence blocks the study.</li>
+<li>Use <code>ptk experiment article3 --study-readiness --inputs configured --output review</code> to check data, model files, storage, network capacity and estimated costs offline. Check live quotas separately.</li>
+</ul>
+</section>
+<section id="what-changed-in-1280"><h2>1.28.0</h2><ul>
+<li>Build an offline comparison for three articles and a poster. With just the installed package, create a file named <code>study.yaml</code> containing <code>study: example</code> and run <code>ptk report build study.yaml --output reports</code>. The first report shows published values and labels missing measurements.</li>
+<li>Add local evidence to compare the five training cases, the two ImageNet workload sizes or the 15 streaming cases and strategies. Review hardware, input and software differences before interpreting the results.</li>
+<li>Export CSV, Markdown, LaTeX, editable TikZ, PDF and SVG. Review paired differences and study costs separately from published estimates. The poster can reuse eligible Article 2 runs without charging twice.</li>
+<li>Sign a report with <code>ptk report archive</code> and reproduce its contents with <code>ptk report verify --offline</code>. Signing and verification require OpenSSL 3 and your own Ed25519 keys.</li>
+<li>Check private bucket access with <code>ptk experiment article2 --prepare-storage-session DIR</code> in the matching checkout before uploading ImageNet. The launcher checks the bucket before signing and accepts lowercase signature parameters. Storage charges can apply.</li>
+<li>Preserve cancellation when a signal interrupts a Kubernetes worker opening a transport record.</li>
+<li>Browse the release history by feature version, with short links to each patch. Automated checks cover Markdown formatting and package descriptions on both indexes.</li>
+</ul>
+</section>
+<section id="what-changed-in-1277"><h2>1.27.7</h2><ul>
+<li>The matching research checkout adds five Article 2 and three Article 3 steps. Guide filenames use three-digit numbers so GitHub lists them in order. Existing step labels and example directories are unchanged.</li>
+<li>For Article 2, check the selected profile's inputs and Filestore quota before allocating GPU workers. Optional CPU staging can reduce GPU idle time and incurs separate charges.</li>
+<li>The scientific study defaults to ten accepted runs, one per scheduling policy and workload size. Review additional repetitions explicitly with <code>--full-study</code>.</li>
+<li>Use <code>ptk experiment article2 --reconstruct-archive --help</code> to verify your licensed training images against the study manifest offline. A repacked sample has its own identity. An exact repeat requires the original ZIP.</li>
+<li>For Article 3, latency now includes the database commit acknowledgement. Compare ingest queue bandwidth for matched cases and review differences from the published conditions. Measuring physical network load requires independent evidence.</li>
+</ul>
+</section>
+<section id="what-changed-in-1276"><h2>1.27.6</h2><ul>
+<li>Run <code>ptk experiment article2 --help</code> for archive options. In the matching research checkout, use <code>run_5pct.sh</code> and <code>run_10pct.sh</code> to review each campaign separately. Both check five scheduling policies.</li>
+<li>Supply your own licensed local files or a Google Drive folder configured in rclone. Start with <a href="https://www.image-net.org/download.php">ImageNet access</a> and the <a href="https://www.image-net.org/challenges/LSVRC/2012/2012-downloads.php">official ILSVRC2012 downloads</a>. PTK includes no personal Drive links, credentials or ImageNet photos.</li>
+<li>The training ZIP contains the study subset. Contact the maintainer for preparation guidance if your checksums differ. The 10% comparison also needs validation data on the scoring workstation.</li>
+<li>Set <code>PTK_ARCHIVE_BUCKET</code> to a dedicated bucket name. With an unused review directory, <code>ptk experiment article2 --stage-session DIR</code> stages the training ZIP and test TAR before GPU allocation. Cloud Storage and transfer charges can apply.</li>
+<li>Reuse verified archives across campaigns until they expire. Failed trials leave them in place. In a PTK-created bucket, each object reaches its deletion age 30 days after upload by default. Choose <code>PTK_ARCHIVE_RETENTION_DAYS</code> before bucket creation. See Step 2_139 for setup, retries and optional Drive uploads.</li>
+</ul>
+</section>
+<section id="what-changed-in-1275"><h2>1.27.5</h2><ul>
+<li>PTK checks regional quota before pricing zones for live application comparisons and Article 2 archive runs. It checks the full worker allocation after planning and refreshes quota before creation. Zones in the same region share regional quota.</li>
+<li>If Compute Engine omits <code>GPUS_ALL_REGIONS</code>, PTK checks the effective project limit and current GPU usage separately. It stops GPU provisioning if either value is unavailable.</li>
+<li>New GKE plans use the <code>REGULAR</code> release channel and automatic node upgrades. Regenerate older plans before creating a cluster. Keep original journals for observation and cleanup.</li>
+<li>In the matching research checkout, run <code>bash pipelines/experiments/article2/archive_profile/run_5pct.sh --check-quota</code> to review three candidate zones. All five policies retain the original N1/T4 requirements. A successful review cannot reserve GPUs. Only <code>--launch</code> starts billable trials.</li>
+</ul>
+</section>
+<section id="what-changed-in-1274"><h2>1.27.4</h2><ul>
+<li>In the matching research checkout, select one Article 2 workload with <code>--archive-profile</code>. The report records where each workload ran.</li>
+<li>Enable <code>--zone-failover</code> to try another eligible GKE zone after a confirmed capacity failure and verified cleanup. PTK can switch zones only before the first trial is claimed.</li>
+<li>For your own application, review alternative plans for <code>ptk provision</code> and <code>ptk deploy</code> before creating a cluster.</li>
+<li>Find release notes for every tagged version back to 1.0.0.</li>
+</ul>
+</section>
+<section id="what-changed-in-1273"><h2>1.27.3</h2><ul>
+<li>Try <code>ptk experiment article3 --preview</code> for an offline estimate or <code>ptk experiment article3 --help</code> to see the available modes.</li>
+<li>Use the matching research checkout to prepare a worker with the correct PTK version, compare GCP zone listings and quotas, generate the study files and inspect readiness.</li>
+<li>Approve four qualification sessions under one spending limit. PTK verifies each session separately. The full comparison requires another approval.</li>
+</ul>
+</section>
+<section id="what-changed-in-1272"><h2>1.27.2</h2><ul>
+<li>Run <code>ptk experiment article2 --help</code> to see the study commands. These require the matching research checkout and licensed data. The Hello, world example needs only the pip installation.</li>
+<li>Generate a scientific study from one configuration, check readiness and review one pilot before approving more clusters. PTK records alternative N1/T4 sites separately.</li>
+<li>Run the three-region archive experiment with either the 5% or the 10% workload.</li>
+<li>Resume interrupted archive scoring locally after verifying infrastructure cleanup.</li>
+</ul>
+</section>
+<section id="what-changed-in-1271"><h2>1.27.1</h2><ul>
+<li>
+<p>Check recovery permissions for a finite batch Job before you deploy. Replace <code>research</code> with your Kubernetes context in these read-only previews.</p>
+<pre><code class="language-bash">ptk deploy --package batch --context research --preflight --check-recovery-permissions --json
+</code></pre>
+</li>
+<li>
+<p>Preview the storage check with the Job package, its publication receipt and the shared claim mounted at the specified path.</p>
+<pre><code class="language-bash">ptk probe storage --package batch --publications pub.json --recovery-root /mnt/ptk-shared --context research --json
+</code></pre>
+</li>
+<li>
+<p>Preview image pulls with the rendered stream YAML and existing registry access.</p>
+<pre><code class="language-bash">ptk probe images --stream stream.yaml --context research --json
+</code></pre>
+</li>
+<li>
+<p>Review the targets and cleanup in <code>plan</code>. To run either probe, repeat its command with <code>--confirm-probe</code> followed by the reviewed <code>probe_sha256</code>. Temporary Pods can incur charges. A changed plan requires fresh confirmation.</p>
+</li>
+<li>
+<p>The storage probe exchanges files and checks locks. The image probe checks kubelet pull events without starting the application. Look for <code>&quot;preview&quot;: false</code> and <code>&quot;passed&quot;: true</code> in the active result.</p>
+</li>
+<li>
+<p>With private registry access and OpenSSL 3, run <code>ptk verify-images ptk-images.signed.json</code> before using the file with <code>ptk stream render --runtime-images</code>. PTK includes the public verification key. You can also use your own registry and self-built images.</p>
+</li>
+</ul>
+</section>
+<section id="what-changed-in-1270"><h2>1.27.0</h2><ul>
+<li>Mark a repeatable batch task with <code>@task(name=&quot;read&quot;, retries=2)</code> for up to two retries on eligible failures. Use <code>cache=True</code> only with deterministic work and explicitly identified inputs. Both settings are off by default.</li>
+<li>In the Hello, world directory, run <code>ptk run hello.py --recovery hello-run</code>, then <code>ptk recover hello-run --report</code>. The report shows the attempts and verified results. Recovery saves actual task data. Use a fresh private directory on encrypted storage.</li>
+<li>For an interrupted workflow, inspect <code>ptk recover RUN --preview</code>. If the plan is safe, pass its reviewed digest to <code>ptk recover RUN --confirm-plan SHA256</code>. Use <code>ptk status RUN</code> and <code>ptk results RUN</code> to check the outcome.</li>
+<li>For finite Kubernetes Jobs, review <code>ptk deploy --help</code> for the shared mount, pinned images and budget requirements. Deployment recovery is opt-in. Confirm a live review only after checking placement, storage and cost.</li>
+</ul>
+</section>
+<section id="what-changed-in-1260"><h2>1.26.0</h2><ul>
+<li>Install the core package on Python 3.12 or newer. The test matrix covers CPython through 3.15.</li>
+<li>With private registry access, render a stream from your own worker image or build just the worker with a verified release digest file. Self-building both images remains supported.</li>
+</ul>
+</section>
+<section id="what-changed-in-1250"><h2>1.25.0</h2><ul>
+<li>After <code>ptk stream run --input input.jsonl --record stream-01</code>, copy the follow-up command from stderr. In the streaming starter, try <code>ptk status</code>, <code>ptk logs</code> and <code>ptk dashboard --json</code> without repeating the directory. PTK distinguishes an interruption from a process whose status it cannot establish.</li>
+<li>In the matching research checkout, try <code>ptk experiment article2 --compare-storage --output storage-demo</code> to compare three layouts locally. Use <code>--verify</code> to check the saved evidence offline. Real measurements require a prepared cluster and a separate approval.</li>
+<li>Includes the six safeguards in the preceding patch.</li>
+</ul>
+</section>
+<section id="what-changed-in-1241"><h2>1.24.1</h2><ul>
+<li>Inspect a training session stopped by its budget with <code>ptk experiment article1 --verify-partial SESSION</code>. Check the current estimate again before cleanup.</li>
+<li>The matched Article 2 launcher checks signed archive reads, object generations and hardware. Article 3 checks the managed launch evidence and local GKE tools before allocating resources.</li>
+<li>These research commands use a matching checkout. PTK 1.24.1 is a source release.</li>
+</ul>
+</section>
+<section id="what-changed-in-1240"><h2>1.24.0</h2><ul>
+<li>From the streaming starter, try <code>ptk stream run --input input.jsonl --record stream-01</code>. Use <code>ptk status stream-01</code>, <code>ptk logs stream-01</code> or <code>ptk dashboard stream-01</code> after the run. The recording omits input and result values.</li>
+<li>Use <code>ptk doctor --article3 --require-ready</code> in the matching research checkout to require study evidence. The managed launcher tests all twelve T4s before measurement.</li>
+<li>Includes the 1.23.1 fixes below. Only 1.24.0 of these two versions is published on the package indexes.</li>
+</ul>
+</section>
+<section id="what-changed-in-1231"><h2>1.23.1</h2><ul>
+<li>Recover an interrupted training launch with the original session. Reviewed training checks the projected spend before each new case.</li>
+<li>A three-region study checks registry and service account identities before cleanup and can stop between trials in one repetition.</li>
+<li>The managed stream experiment rechecks spending after setup delays before monitoring and health checks.</li>
+</ul>
+</section>
+<section id="what-changed-in-1230"><h2>1.23.0</h2><ul>
+<li>Run <code>ptk init numbers --template streaming</code>, then <code>cd numbers</code>. Try <code>ptk run</code> for one default result of 8. Use <code>ptk stream run --input input.jsonl</code> to double 2 and 7 into 4 and 14.</li>
+<li>Inspect an offline tomato campaign with <code>ptk status</code>. Compare independent three-region studies with <code>ptk statistics</code>, including validation scores and counts for matched controls.</li>
+<li>The matching experiment checkout supports an approved training plan with a spending ceiling. Managed GPU runs recheck quota and budget, recover interrupted setup and track temporary Pods. Queue reports show the change across the full observation window alongside the original forecast.</li>
+</ul>
+</section>
+<section id="what-changed-in-1221"><h2>1.22.1</h2><ul>
+<li>Inspect offline training plans with <code>ptk status</code>. Before combining three-region reports, PTK checks that the trials used independent clusters.</li>
+<li>Managed stream experiments check projected costs before requesting capacity and track temporary probe Pods through failures.</li>
+</ul>
+</section>
+<section id="what-changed-in-1220"><h2>1.22.0</h2><ul>
+<li>If a recorded deployment fails, PTK checks runtime and cost limits before exiting. Use <code>ptk status RUN --live --json</code> to distinguish a verified result from missing, retained or unresolved resources. Check the provider for ongoing charges.</li>
+<li><code>ptk statistics</code> shows how timing errors can change a paired result, even if the sampling interval is narrow. Older reports without timing bounds retain an unknown range.</li>
+<li>In the matching research checkout, the Article 2 launcher records whether provisioning could have started and checks repetition compatibility before acceptance. For Article 3, review storage and network limits, check access before GPU allocation and qualify both peak workloads before a full managed study. Use <code>ptk experiment article3 --lifecycle --help</code> to inspect the options.</li>
+</ul>
+</section>
+<section id="what-changed-in-1211"><h2>1.21.1</h2><ul>
+<li>Check batch runtime and spending limits after a failure and see whether workers still need cleanup.</li>
+<li>Recover an interrupted Article 2 launch when PTK can prove that no cluster creation request was sent.</li>
+</ul>
+</section>
+<section id="what-changed-in-1210"><h2>1.21.0</h2><ul>
+<li>Run a stream locally with <code>ptk stream run tasks.py --input readings.jsonl --dashboard</code>. Open <code>stream.html</code> to replay queue changes.</li>
+<li>Use <code>ptk list</code>, <code>ptk logs</code>, <code>ptk watch</code> and <code>ptk dashboard</code> to inspect recorded work. Save local results with <code>--record-values</code> and retrieve the selected result with <code>ptk results RUN --return-value</code>.</li>
+<li>Check stream capacity before publishing, stop recorded workers with <code>ptk stop RUN</code> and preview cleanup. Recorded batch deployments can limit runtime and estimated spending. Check retained resources separately for continuing charges.</li>
+<li>Compare scheduling policies by repetition, record model quality and test alternative three-region placements. For streaming studies, verify a pilot, calibrate clocks and use <code>ptk experiment article3-analysis</code> to diagnose missing samples and generate confidence intervals. The research guides include the matching checkout and data requirements.</li>
+</ul>
+</section>
+<section id="what-changed-in-1200"><h2>1.20.0</h2><ul>
+<li>Run a local stream from a JSONL file and replay stage timings and queue depths in a browser. Find recorded runs, inspect logs and retrieve saved results.</li>
+<li>Stop recorded stream workers after a partial rollout. Set runtime and spending limits for batch deployments.</li>
+</ul>
+</section>
+<section id="what-changed-in-1191"><h2>1.19.1</h2><ul>
+<li>Inspect interrupted study sessions and check which storage remains after cleanup.</li>
+<li>Check stream permissions and storage before publishing images. Benchmark queue limits before a managed autoscaling study.</li>
+</ul>
+</section>
+<section id="what-changed-in-1190"><h2>1.19.0</h2><ul>
+<li>Preview repeated three-region comparisons with matched controls. Inspect exclusions and estimate egress from measured traffic.</li>
+<li>Set storage limits for a measured stream and see how many paired observations support each outcome. Missing cost data can leave throughput comparisons usable.</li>
+<li>From the matching research checkout, run <code>ptk experiment article2 --lifecycle --help</code> or <code>ptk experiment article3 --lifecycle --help</code>. These commands show how to review a dedicated GKE experiment offline. The checkout supplies the study launchers. Live execution requires prepared inputs, cloud permissions and the reviewed plan digest, and incurs charges.</li>
+</ul>
+</section>
+<section id="what-changed-in-1180"><h2>1.18.0</h2><ul>
+<li>Repeat three-region trials with independent clusters and rotating policy order. Measure traffic between hosts to estimate cross-region transfer costs.</li>
+<li>Review a block of ImageNet runs on dedicated GKE clusters, clean up after each run and regenerate the report from saved evidence.</li>
+</ul>
+</section>
+<section id="what-changed-in-1171"><h2>1.17.1</h2><ul>
+<li>Verify data transfers for both Kubernetes scheduling baselines and check the workload when replaying a study.</li>
+<li>Count each confirmed scaling change once, in the phase where it became observable. Refresh clock measurements for every attempt.</li>
+</ul>
+</section>
+<section id="what-changed-in-1170"><h2>1.17.0</h2><ul>
+<li>Start from a tested project with <code>ptk init demo --template training</code>. Use <code>ptk.toml</code> to set defaults, then run <code>ptk check</code> and <code>ptk run</code> in that directory.</li>
+<li>Review a stream deployment with <code>ptk stream apply --preview</code>. Save the cluster topology with <code>ptk monitor record --topology</code> and revisit it with <code>ptk monitor replay</code>.</li>
+<li>Inspect interrupted deployments and verified workflow return values. The research tools also check worker images, placement consistency, clock uncertainty and the identity of a recorded stream.</li>
+</ul>
+</section>
+<section id="what-changed-in-1160"><h2>1.16.0</h2><ul>
+<li>Create a batch, GPU, training or streaming project from a template and save command defaults in <code>ptk.toml</code>.</li>
+<li>Resume interrupted image publication, review stream manifests before deployment and export placement snapshots for offline analysis.</li>
+</ul>
+</section>
+<section id="what-changed-in-1151"><h2>1.15.1</h2><ul>
+<li>Balance the order of GPU layouts across six training blocks and separate repeated regional trials by observed placement.</li>
+<li>Distinguish an unresponsive autoscaling controller from one that deliberately holds capacity steady. Check clock uncertainty when interpreting latency.</li>
+</ul>
+</section>
+<section id="what-changed-in-1150"><h2>1.15.0</h2><ul>
+<li>Keep the data split fixed while varying the training seed. Check deployment access and follow a run from a script.</li>
+<li>Publish stream workers and the controller, render manifests using image digests and replay dashboard recordings offline.</li>
+</ul>
+</section>
+<section id="what-changed-in-1141"><h2>1.14.1</h2><ul>
+<li>Verify preprocessed data across training runs and compare the hardware, placements and images used in repeated trials.</li>
+<li>Stream pilot reviews include warm-up failures and check that the launch settings match the preview.</li>
+</ul>
+</section>
+<section id="what-changed-in-1140"><h2>1.14.0</h2><ul>
+<li>Archive campaigns now start with an offline preview. Review the estimated total and peak hourly cost, including controls and repetitions, before using <code>--execute</code>.</li>
+<li>Rehearse a stream controller, compare a pilot with the planned workload and retain Prometheus samples on a dedicated volume.</li>
+</ul>
+</section>
+<section id="what-changed-in-1130"><h2>1.13.0</h2><ul>
+<li>Follow <a href="#refactoring-history">R_1 through R_15</a> for the original workflow, deployment and controller refactoring.</li>
+<li>PTK now shares validation and quota checks across planning and deployment. The refactoring preserved the existing task annotations and CLI.</li>
+</ul>
+</section>
+<section id="what-changed-in-1121"><h2>1.12.1</h2><ul>
+<li>Check scheduler settings before paid setup and recheck cluster inventory at launch and retry.</li>
+<li>Stream load tests check sustained completions by default and enforce time and storage limits through queue drain.</li>
+</ul>
+</section>
+<section id="what-changed-in-1120"><h2>1.12.0</h2><ul>
+<li>Capture node and volume bindings with <code>ptk capture</code>, publish image digests with <code>ptk publish</code> and record a batch deployment for recovery.</li>
+<li>Check additional infrastructure quotas, set an hourly cost ceiling and measure concurrent queue traffic before a streaming study.</li>
+</ul>
+</section>
+<section id="what-changed-in-1110"><h2>1.11.0</h2><ul>
+<li>Estimate stream storage, rehearse a slot offline and compare autoscaling strategies in matched blocks.</li>
+<li>Track queues through drain and reclaim processed payloads while retaining receipts.</li>
+</ul>
+</section>
+<section id="what-changed-in-1100"><h2>1.10.0</h2><ul>
+<li>Preview five tomato training layouts, control the evaluation device and recover interrupted studies. Generate reports, SVG figures and editable LaTeX from saved results.</li>
+<li>Compare batch task groupings and set local task deadlines and estimated cost limits.</li>
+</ul>
+</section>
+<section id="what-changed-in-190"><h2>1.9.0</h2><ul>
+<li>Profile tasks locally, price custom N1 machines offline and compare placement plans that fit the available quota.</li>
+<li>Verify Article 2 results, recover interrupted studies and compare regional trials with matched single-zone controls.</li>
+</ul>
+</section>
+<section id="what-changed-in-180"><h2>1.8.0</h2><ul>
+<li>Review CPU and GPU shortfalls and alternative worker counts before expanding a cluster.</li>
+<li>Compare five scheduling policies across three Google Cloud regions. Each trial uses a single self-managed Kubernetes cluster spanning all three regions.</li>
+</ul>
+</section>
+<section id="what-changed-in-170"><h2>1.7.0</h2><ul>
+<li>Reserve CPU and memory for PTK Monitor during planning with <code>ptk plan --deploy-monitor</code>. Inspect live clusters or review saved observations after a trial.</li>
+</ul>
+</section>
+<section id="what-changed-in-160"><h2>1.6.0</h2><ul>
+<li>Export Kubernetes manifests offline using <code>ptk deploy --manifests-only</code> with a batch package or a rendered stream. No cloud account is needed for export.</li>
+</ul>
+</section>
+<section id="what-changed-in-150"><h2>1.5.0</h2><ul>
+<li>Compare candidate GCP zones or regions with <code>ptk plan</code> and check CPU and accelerator quotas before provisioning.</li>
+<li>Generate SVG and editable LaTeX diagrams of reviewed plans and observed deployments with <code>--generate-image</code>.</li>
+</ul>
+</section>
+<section id="what-changed-in-140"><h2>1.4.0</h2><ul>
+<li>Deploy a batch or stream to an existing Kubernetes context or provision GKE from a reviewed plan. Render streaming workers, monitoring and the controller with <code>ptk stream render</code>.</li>
+</ul>
+</section>
+<section id="what-changed-in-130"><h2>1.3.0</h2><ul>
+<li>The <strong>Pipeline queues</strong> dashboard shows each stage's input depth and whether it rose, fell or stayed steady. Missing samples leave the trend unknown.</li>
+</ul>
+</section>
+<section id="what-changed-in-120"><h2>1.2.0</h2><ul>
+<li><code>ptk run</code> prints the result selected by <code>main()</code>. Record a local run and use <code>ptk status</code> to find the failed task and source line later.</li>
+<li>Prepare workers with <code>ptk package</code> and test them locally before provisioning.</li>
+</ul>
+</section>
+<section id="what-changed-in-110"><h2>1.1.0</h2><ul>
+<li>Start with <code>ptk init</code>, inspect dependencies with <code>ptk check</code> and execute the workflow with <code>ptk run</code>. Supply named inputs and trace each parameter to its producing task.</li>
+<li>Preview worker placement and hourly compute prices with <code>ptk plan</code>.</li>
+</ul>
+</section>
+<section id="what-changed-in-100"><h2>1.0.0</h2><ul>
+<li>The first release let Python users define task graphs, run them locally and compile Kubernetes workloads. The planner used resource requests and estimated data transfers to place tasks on N1 machines.</li>
+<li>Streaming workflows supported durable message receipts, queue monitoring and replay of horizontal and vertical scaling decisions.</li>
+</ul>
+</section>
+  <footer>PTK 1.29.0 · Published wheel SHA-256 <code>2eb9d5b880cb10415c35ecf732fb661f06b0e50881a52f312d64249b5e0d35e3</code></footer>
+</main>
+</div>
+</body></html>
